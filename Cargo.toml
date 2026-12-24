@@ -1,0 +1,58 @@
+[package]
+name = "livemoji"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+description = "Emoji drawn by shaders: a still picture until touched, alive when it is."
+publish = false
+
+[features]
+default = ["live"]
+# Draws moving emoji on the graphics card. Without it only the still pictures remain.
+live = ["dep:wgpu", "dep:pollster", "dep:windows", "dep:flate2"]
+# Compiles shaders from their sources, for the examples `preview` and `bake`.
+tools = ["live", "dep:naga", "windows?/Win32_Graphics_Direct3D_Fxc"]
+# An element for GPUI apps.
+gpui = ["dep:gpui", "dep:image", "live"]
+
+[dependencies]
+png = "0.18"
+gpui = { package = "gpui-pre", version = "=0.3.12", optional = true }
+image = { version = "0.25", default-features = false, optional = true }
+
+# Windows draws with Direct3D 11, which every program there has already.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", optional = true, features = ["Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common"] }
+# Unpacks the shaders; `png` brings it along anyway.
+flate2 = { version = "1", optional = true }
+naga = { version = "30", optional = true, features = ["wgsl-in", "hlsl-out"] }
+# Elsewhere wgpu, with one graphics API per system to keep the binary small.
+[target.'cfg(target_vendor = "apple")'.dependencies]
+pollster = { version = "0.4", optional = true }
+wgpu = { version = "30", optional = true, default-features = false, features = ["std", "parking_lot", "wgsl", "metal"] }
+[target.'cfg(not(any(windows, target_vendor = "apple")))'.dependencies]
+pollster = { version = "0.4", optional = true }
+wgpu = { version = "30", optional = true, default-features = false, features = ["std", "parking_lot", "wgsl", "vulkan"] }
+
+[dev-dependencies]
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.12", features = ["font-kit"] }
+
+[[example]]
+name = "preview"
+required-features = ["tools"]
+[[example]]
+name = "bake"
+required-features = ["tools"]
+[[example]]
+name = "gallery"
+required-features = ["gpui"]
+
+[[example]]
+name = "weigh"
+required-features = ["gpui"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
