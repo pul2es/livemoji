@@ -10,6 +10,7 @@
 //! - [`gpui::livemoji`](crate::gpui::livemoji) is a ready element (feature `gpui`).
 #![warn(missing_docs)]
 
+mod catalog;
 mod emoji;
 mod motion;
 mod sprite;
@@ -21,6 +22,7 @@ mod render;
 #[cfg(feature = "live")]
 mod stage;
 
+pub use catalog::Group;
 pub use emoji::{Emoji, Kind, Poke, Recipe};
 pub use motion::{Motion, Pose};
 pub use sprite::Picture;

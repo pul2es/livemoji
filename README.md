@@ -21,6 +21,14 @@ div().child(livemoji("page-icon", rocket).size(px(20.)))
 The id must be unique among its siblings. `.still(true)` keeps it a picture.
 Needs the same `gpui-pre` version as this crate (`=0.3.12`).
 
+`.arrived(Some(instant))` lets one that was just put there hop once.
+
+## For a picker
+
+`Emoji::groups()` gives all of them in groups with a name and a sign, and
+`Emoji::search("gul")` finds them by English and Uzbek words. Both come from
+[words.txt](words.txt).
+
 ## In any other Rust app
 
 `Motion` holds the springs, `Stage` draws on its own thread:

@@ -5,6 +5,7 @@ An emoji is one file, `emoji/<id>.wgsl`. Nothing else has to be registered.
 1. Write the file. The header says how it behaves; `shaders/common.wgsl` holds the shared functions, `shaders/face.wgsl` and `shaders/march.wgsl` say at the top what a file of that kind must give.
 2. Look at it: `cargo run --release --example preview --features tools -- <id>` writes `preview/<id>.png`.
 3. Bake it: `cargo run --release --example bake --features tools -- <id>` draws the still pictures and, on Windows, compiles the shaders. After changing a file in `shaders/`, bake all of them without an id.
+4. Add it to a group in `words.txt`, with words in English and Uzbek for the search. Without that it stands in the last group.
 
 ## The header
 

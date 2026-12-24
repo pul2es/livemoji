@@ -10,7 +10,7 @@ use std::{
     panic::Location,
     rc::Rc,
     sync::Arc,
-    time::Instant,
+    time::{Duration, Instant},
 };
 
 use gpui::{
@@ -24,7 +24,7 @@ use crate::{Emoji, Motion, Picture, Stage, Ticket};
 /// An emoji that comes alive under the mouse. The id must be unique among its siblings.
 #[track_caller]
 pub fn livemoji(id: impl Into<ElementId>, emoji: &'static Emoji) -> Livemoji {
-    Livemoji { id: id.into(), emoji, size: px(20.), still: false, at: Location::caller() }
+    Livemoji { id: id.into(), emoji, size: px(20.), still: false, arrived: None, at: Location::caller() }
 }
 
 /// The element made by [`livemoji`].
@@ -33,6 +33,7 @@ pub struct Livemoji {
     emoji: &'static Emoji,
     size: Pixels,
     still: bool,
+    arrived: Option<Instant>,
     at: &'static Location<'static>,
 }
 
@@ -49,12 +50,47 @@ impl Livemoji {
         self.still = still;
         self
     }
+
+    /// When it was put here, if that was just now: it does then what it does
+    /// after a click, once.
+    pub fn arrived(mut self, at: Option<Instant>) -> Self {
+        self.arrived = at;
+        self
+    }
 }
 
 /// The still pictures in use, one for each emoji and size.
 #[derive(Default)]
-struct Stills(HashMap<(&'static str, u32), Arc<RenderImage>>);
+struct Stills {
+    pictures: HashMap<(&'static str, u32), Arc<RenderImage>>,
+    /// The time that new ones took in this frame.
+    spent: Duration,
+}
 impl Global for Stills {}
+
+/// New pictures may take this long in one frame. The others come in the next
+/// ones, so that a window with many of them opens at once.
+const TIME: Duration = Duration::from_millis(6);
+
+/// The still picture, unless it has to wait for the next frame.
+fn still(emoji: &'static Emoji, px: u32, window: &Window, cx: &mut App) -> Option<Arc<RenderImage>> {
+    let stills = cx.default_global::<Stills>();
+    if let Some(picture) = stills.pictures.get(&(emoji.id, px)) {
+        return Some(picture.clone());
+    }
+    if stills.spent >= TIME {
+        window.request_animation_frame();
+        return None;
+    }
+    if stills.spent.is_zero() {
+        window.on_next_frame(|_, cx| cx.default_global::<Stills>().spent = Duration::ZERO);
+    }
+    let start = Instant::now();
+    let picture = image(emoji.picture(px));
+    stills.pictures.insert((emoji.id, px), picture.clone());
+    stills.spent += start.elapsed().max(Duration::from_nanos(1));
+    Some(picture)
+}
 
 // Moving pictures whose emoji is gone. They wait here to leave the graphics
 // memory, for that needs the app.
@@ -75,11 +111,13 @@ struct Life {
     /// The rest of the squash is made by stretching the picture.
     tall: f32,
     asked: f32,
+    /// The arrival that it has hopped for.
+    greeted: Option<Instant>,
 }
 
 impl Life {
     fn new(emoji: &'static Emoji) -> Self {
-        Self { emoji, motion: Motion::default(), ticket: None, shown: None, last: None, waits: true, tall: 1., asked: 1. }
+        Self { emoji, motion: Motion::default(), ticket: None, shown: None, last: None, waits: true, tall: 1., asked: 1., greeted: None }
     }
 
     fn show(&mut self, new: Option<(u32, Arc<RenderImage>)>) {
@@ -130,9 +168,53 @@ impl Drop for Life {
     }
 }
 
-fn image(p: Picture) -> Arc<RenderImage> {
+fn image(mut p: Picture) -> Arc<RenderImage> {
+    if p.px <= SMALL {
+        outline(&mut p);
+    }
     let buffer = image::RgbaImage::from_raw(p.px, p.px, p.bgra).expect("a picture is px * px * 4 bytes");
     Arc::new(RenderImage::new(vec![image::Frame::new(buffer)]))
+}
+
+/// Up to this many pixels a white thing gets lost on a light ground.
+const SMALL: u32 = 40;
+
+/// Draws a faint line around what is white at its edge. Coloured edges stay as they are.
+fn outline(p: &mut Picture) {
+    let px = p.px as usize;
+    let white: Vec<f32> = p
+        .bgra
+        .chunks_exact(4)
+        .map(|c| {
+            let least = f32::from(c[0].min(c[1]).min(c[2])) / 255.;
+            f32::from(c[3]) / 255. * ((least - 0.7) / 0.15).clamp(0., 1.)
+        })
+        .collect();
+    for y in 0..px {
+        for x in 0..px {
+            let c = &mut p.bgra[(y * px + x) * 4..][..4];
+            let a = f32::from(c[3]) / 255.;
+            if a > 0.99 {
+                continue;
+            }
+            let mut near = 0f32;
+            for v in y.saturating_sub(1)..(y + 2).min(px) {
+                for u in x.saturating_sub(1)..(x + 2).min(px) {
+                    let weight = if u != x && v != y { 0.6 } else { 1. };
+                    near = near.max(white[v * px + u] * weight);
+                }
+            }
+            // The line lies below the emoji.
+            let line = 0.42 * near * (1. - a);
+            if line > 0. {
+                let all = a + line;
+                for (channel, ink) in c.iter_mut().zip([105., 80., 65.]) {
+                    *channel = ((f32::from(*channel) * a + ink * line) / all).round() as u8;
+                }
+                c[3] = (all * 255.).round() as u8;
+            }
+        }
+    }
 }
 
 impl IntoElement for Livemoji {
@@ -205,6 +287,11 @@ impl Element for Livemoji {
         let mut picture = None;
         if moves {
             let mut now = life.borrow_mut();
+            // An old one is no news to an emoji that was out of sight.
+            if self.arrived.is_some_and(|at| at.elapsed().as_millis() < 400) && now.greeted != self.arrived {
+                now.greeted = self.arrived;
+                now.motion.poke(&emoji.recipe);
+            }
             if now.motion.live() && !hitbox.is_hovered(window) {
                 // It was scrolled away, or something came over it.
                 now.motion.hover(false);
@@ -218,13 +305,9 @@ impl Element for Livemoji {
             drop(now);
             listen(&life, hitbox, bounds, window);
         }
-        let picture = picture.unwrap_or_else(|| {
-            cx.default_global::<Stills>()
-                .0
-                .entry((emoji.id, pixels))
-                .or_insert_with(|| image(emoji.picture(pixels)))
-                .clone()
-        });
+        let Some(picture) = picture.or_else(|| still(emoji, pixels, window, cx)) else {
+            return;
+        };
         // It squashes around the point it stands on.
         let full = bounds.size;
         let foot = 0.5 + 0.5 / emoji.recipe.zoom;

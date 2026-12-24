@@ -1,5 +1,5 @@
 //! The list of emoji, read from the headers of the files in `emoji/`.
-use std::sync::LazyLock;
+use std::{collections::HashMap, sync::LazyLock};
 
 pub(crate) struct File {
     pub id: &'static str,
@@ -27,6 +27,13 @@ static ALL: LazyLock<Vec<Emoji>> = LazyLock::new(|| {
         })
         .collect()
 });
+
+static CHARS: LazyLock<HashMap<String, &'static Emoji>> =
+    LazyLock::new(|| ALL.iter().map(|e| (bare(&e.recipe.char), e)).collect());
+
+fn bare(text: &str) -> String {
+    text.chars().filter(|&c| c != '\u{fe0f}').collect()
+}
 
 /// One emoji of the set.
 #[derive(Debug)]
@@ -57,9 +64,7 @@ impl Emoji {
     /// Finds an emoji by its character, such as `"😊"`. The selector that asks
     /// for the coloured form (U+FE0F) does not matter.
     pub fn by_char(text: &str) -> Option<&'static Emoji> {
-        let bare = |s: &str| s.chars().filter(|&c| c != '\u{fe0f}').collect::<String>();
-        let text = bare(text);
-        ALL.iter().find(|e| bare(&e.recipe.char) == text)
+        CHARS.get(&bare(text)).copied()
     }
 }
 

@@ -1,0 +1,233 @@
+# Faces | smile
+smile: happy glad blush | tabassum xursand kulish
+joy: laugh lol haha funny tears | kulgi kulish kuldi
+rofl: laugh lol haha floor | kulgi kulish yumalab
+sweat: nervous phew relief grin | ter xijolat kulgi
+wink: flirt joke | ko'z qisish
+love: heart eyes crush | sevgi oshiq yoqdi
+stars: wow excited star eyes amazed | hayrat zo'r yulduz
+adore: love hearts affection | sevgi mehr yurak
+kiss: love blow | bo'sa o'pish sevgi
+halo: angel innocent good | farishta begunoh
+cool: sunglasses swag | zo'r ko'zoynak
+nerd: glasses smart geek study | aqlli ko'zoynak bilimdon
+party: birthday celebrate hat confetti | bayram tug'ilgan kun
+cowboy: hat western | kovboy shlyapa
+hug: embrace welcome | quchoq bag'rim
+think: hmm wonder question | o'ylash fikr savol
+monocle: inspect curious hmm | qiziq tekshirish
+rizz: smirk flirt charm | sirli jilmayish
+chad: sigma moai stone gigachad | erkak tosh haykal
+tongue: crazy wild joke silly | hazil til jinni
+drool: hungry yummy | so'lak och mazali
+greedy: money rich dollar | pul boy dollar
+upside: irony sarcasm silly | teskari kinoya
+melt: hot embarrassed | erish issiq uyat
+salute: yes sir respect | hurmat xo'p bo'ladi
+shush: silence secret quiet | jim sir tinch
+roll: bored annoyed whatever | zerikish bezor
+grimace: awkward oops cringe | noqulay tish
+tear: touched moved proud sad | ko'z yosh ta'sirli
+plead: please puppy begging | iltimos yolvorish
+wow: surprised oh shocked | hayrat voy
+scream: fear scared horror | qo'rquv dahshat
+blown: shock wow explode | hayrat portlash
+cry: sad sob tears | yig'i yig'lash xafa
+sleep: tired zzz night | uyqu charchoq tun
+dizzy: spiral confused | bosh aylanish
+mask: sick doctor virus | niqob kasal shifokor
+sick: green vomit ill | kasal ko'ngil aynish
+hot: heat sweat summer | issiq yoz jazirama
+cold: ice frozen winter | sovuq muz qish
+huff: triumph steam proud | jahl g'azab
+angry: mad rage red | jahl g'azab
+devil: evil horns purple | shayton iblis
+clown: joke circus | masxaraboz qiziqchi
+skull: dead death skeleton | bosh suyak o'lim
+ghost: boo halloween | arvoh sharpa
+alien: space ufo | o'zga sayyoralik
+robot: bot ai machine | robot mashina
+poop: shit crap | axlat najas
+
+# Hands | thumb
+thumb: like yes good ok approve | zo'r ha yaxshi qo'l
+victory: peace two | g'alaba tinchlik ikki
+ok: perfect fine good | yaxshi zo'r mayli
+wave: hello hi bye | salom xayr qo'l
+clap: applause bravo | qarsak barakalla
+pray: thanks please namaste hope | rahmat iltimos duo
+shake: deal agree partner | qo'l siqish kelishuv
+hands: love heart | yurak qo'l sevgi
+muscle: strong gym power arm | kuch mushak sport
+fist: punch bro | musht
+call: phone shaka hang loose | telefon qo'ng'iroq
+point: right finger direction next | ko'rsatish o'ng barmoq
+palm: stop high five hand | to'xta qo'l kaft
+eyes: look see watch | ko'z qarash
+brain: mind smart idea think | miya aql
+
+# Animals | cat
+cat: kitten pet | mushuk
+dog: puppy pet | it kuchuk
+fox: orange | tulki
+lion: king | sher arslon
+bear: brown | ayiq
+panda: china bamboo | panda ayiq
+koala: australia | koala
+rabbit: bunny easter | quyon
+pig: pink | cho'chqa
+monkey: ape shy hide | maymun
+frog: green toad | qurbaqa
+unicorn: magic horse | bir shoxli ot
+chick: baby bird yellow | jo'ja qush
+penguin: bird ice | pingvin
+owl: night wise bird | boyo'g'li qush
+turtle: slow tortoise | toshbaqa
+dolphin: sea | delfin dengiz
+fish: sea aquarium | baliq
+octopus: sea tentacles | sakkizoyoq
+dino: dinosaur trex | dinozavr
+snail: slow shell | shilliqqurt
+bee: honey insect | ari asal
+ladybug: beetle insect | xonqizi qo'ng'iz
+butterfly: insect wings | kapalak
+
+# Food | burger
+apple: fruit red | olma meva
+strawberry: fruit berry | qulupnay meva
+melon: fruit summer | tarvuz meva
+banana: fruit yellow | banan meva
+avocado: fruit green | avokado
+burger: hamburger fast food | burger gamburger ovqat
+pizza: slice food | pitsa ovqat
+taco: mexican food | tako ovqat
+fries: potato fast food | kartoshka fri
+sushi: japanese fish food | sushi ovqat
+egg: breakfast cooking pan | tuxum nonushta
+popcorn: cinema snack movie | popkorn kino
+cookie: biscuit sweet | pechenye shirinlik
+donut: sweet dessert | ponchik shirinlik
+cake: birthday sweet dessert | tort tug'ilgan kun shirinlik
+icecream: dessert cone sweet | muzqaymoq
+coffee: tea cup drink morning | qahva choy ichimlik
+boba: drink milk tea | choy ichimlik
+
+# Nature | blossom
+sprout: plant grow seedling green | nihol o'simlik ko'chat
+blossom: flower sakura spring pink | gul bahor
+rose: flower love red | atirgul gul
+sunflower: flower yellow | kungaboqar gul
+cactus: plant desert | kaktus
+island: beach palm holiday vacation sea | orol dengiz dam olish palma
+sun: sunny weather summer day | quyosh yoz ob-havo
+moon: night crescent | oy tun
+star: favourite gold | yulduz
+sparkles: magic shine new clean | yaltiroq sehr yangi
+cloud: weather sky | bulut ob-havo
+rainbow: colours weather | kamalak
+bolt: electric thunder energy fast | chaqmoq tez elektr
+fire: hot flame lit streak | olov alanga
+surf: ocean sea water wave | to'lqin dengiz suv
+snowman: winter christmas cold | qor bobo qish
+globe: world earth planet map | dunyo yer sayyora
+
+# Travel and play | car
+car: drive vehicle red | mashina avtomobil
+bus: transport vehicle | avtobus
+bike: cycle ride | velosiped
+boat: sail sea ship | qayiq kema
+plane: flight travel trip | samolyot safar
+rocket: launch space startup ship | raketa kosmos
+ufo: alien space | nlo kosmos
+skate: board sport | skeyt sport
+disc: frisbee sport | disk sport
+soccer: football ball sport | futbol to'p sport
+basketball: ball sport hoop | basketbol to'p sport
+ball: baseball tennis sport | to'p sport
+target: goal aim dart focus | nishon maqsad
+game: gaming play controller video | o'yin
+joystick: gaming arcade play | o'yin joystik
+dice: game luck random | kubik omad o'yin
+guitar: music rock | gitara musiqa
+mic: sing karaoke podcast | mikrofon qo'shiq
+headphones: music listen audio | quloqchin musiqa
+music: song note sound | musiqa qo'shiq nota
+palette: art paint colour design | bo'yoq rasm san'at
+film: movie cinema video | kino film
+trophy: win winner cup award | kubok g'alaba
+medal: gold winner first award | medal oltin birinchi
+crown: king queen royal | toj shoh
+
+# Things | bulb
+phone: mobile smartphone iphone | telefon
+laptop: computer work code | noutbuk kompyuter
+desktop: computer monitor screen | kompyuter ekran
+keyboard: type computer | klaviatura
+mouse: click computer | sichqoncha
+watch: time wrist | soat vaqt
+clock: time alarm morning | soat vaqt budilnik
+hourglass: time wait sand | qum soat vaqt kutish
+camera: photo picture | kamera rasm
+tv: television screen show | televizor
+radio: music news | radio
+cd: disc dvd music | disk
+floppy: save disk | disket saqlash
+battery: power charge energy | batareya quvvat
+plug: electric power | vilka tok elektr
+torch: light flashlight | chiroq fonar
+candle: light calm | sham
+bulb: idea light | lampochka g'oya fikr
+magnet: attract | magnit
+hammer: tool build fix | bolg'a asbob
+wrench: tool fix repair | kalit asbob ta'mir
+gear: settings cog | sozlama tishli g'ildirak
+scissors: cut | qaychi kesish
+search: find look zoom | qidiruv lupa izlash
+key: password unlock open | kalit parol
+lock: secure private password | qulf parol
+shield: security protect safe | qalqon himoya
+bomb: explode boom | bomba portlash
+umbrella: rain weather | soyabon yomg'ir
+glasses: read eyewear | ko'zoynak
+shirt: clothes tshirt | ko'ylak futbolka kiyim
+cap: hat clothes | kepka bosh kiyim
+sneaker: shoe run sport | krossovka poyabzal
+backpack: school bag travel | ryukzak sumka maktab
+house: home building | uy
+door: enter exit | eshik
+couch: sofa living room home | divan uy
+gift: present birthday box | sovg'a
+balloon: birthday party | shar bayram
+popper: celebrate congratulations tada party | bayram tabrik
+money: cash dollar rich | pul boylik
+gem: diamond jewel precious | olmos javohir
+
+# Work and signs | check
+check: done yes ok finished | bajarildi tayyor ha
+hundred: perfect score full | yuz a'lo
+heart: love red like | yurak sevgi
+broken: heartbreak sad love | singan yurak
+folder: files directory | papka fayl
+book: read study | kitob o'qish
+books: read study library | kitob o'qish kutubxona
+memo: note write document text | yozuv qayd eslatma
+clipboard: list tasks plan | ro'yxat reja vazifa
+calendar: date day schedule | kalendar sana kun
+pencil: write edit draw | qalam yozish
+pen: write sign ink | ruchka yozish imzo
+ruler: measure length | chizg'ich o'lchov
+clip: attach attachment | skrepka biriktirish
+pin: pinned important | knopka muhim
+link: chain url | havola zanjir
+bars: statistics analytics data report | statistika hisobot
+growth: up increase profit trend | o'sish foyda
+card: pay bank money | karta to'lov bank
+briefcase: work business job | portfel ish biznes
+package: box delivery shipping | quti posilka yetkazish
+cart: shop buy store | savat xarid do'kon
+shopping: buy bags store | xarid sumka do'kon
+trash: delete bin remove | savat axlat o'chirish
+mail: email letter message | xat pochta
+chat: message talk comment | suhbat xabar gap
+bell: notification reminder alert | qo'ng'iroq eslatma
+flag: goal mark red | bayroq
