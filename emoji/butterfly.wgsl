@@ -1,5 +1,5 @@
 //! name: Butterfly
-//! char: ðŸ¦‹
+//! char: 🦋
 //! kind: free
 //! zoom: 1.075
 //! turn: 0.38

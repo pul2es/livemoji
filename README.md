@@ -23,6 +23,12 @@ Needs the same `gpui-pre` version as this crate (`=0.3.12`).
 
 `.arrived(Some(instant))` lets one that was just put there hop once.
 
+## Inside a text
+
+`emoji_text("Go 🚀")` is one line of text with these emoji in it. For a text
+with a layout of its own, `Emoji::find` says where they are, `hide` leaves out
+the glyphs of the font and `place` says where the pictures go.
+
 ## For a picker
 
 `Emoji::groups()` gives all of them in groups with a name and a sign, and

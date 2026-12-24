@@ -2590,6 +2590,7 @@ dependencies = [
  "naga",
  "png 0.18.1",
  "pollster",
+ "unicode-segmentation",
  "wgpu",
  "windows 0.62.2",
 ]

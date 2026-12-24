@@ -19,6 +19,11 @@ use gpui::{
     RenderImage, Style, Window, point, px, size,
 };
 
+#[path = "text.rs"]
+mod text;
+
+pub use text::{EmojiText, Look, emoji_text, hide, place};
+
 use crate::{Emoji, Motion, Picture, Stage, Ticket};
 
 /// An emoji that comes alive under the mouse. The id must be unique among its siblings.
@@ -299,15 +304,26 @@ impl Element for Livemoji {
             if now.go_on(pixels) {
                 window.request_animation_frame();
             }
-            lift = now.motion.lift();
             picture = now.shown.as_ref().filter(|(px, _)| *px == pixels).map(|(_, i)| i.clone());
-            squash = now.motion.squash() / if picture.is_some() { now.tall } else { 1. };
+            // The springs stop a little before they are quite there.
+            if now.motion.live() {
+                lift = now.motion.lift();
+                squash = now.motion.squash() / if picture.is_some() { now.tall } else { 1. };
+            }
             drop(now);
             listen(&life, hitbox, bounds, window);
         }
         let Some(picture) = picture.or_else(|| still(emoji, pixels, window, cx)) else {
             return;
         };
+        // At rest it lies on whole pixels, or it would be blurred.
+        let mut bounds = bounds;
+        if lift == 0. && squash == 1. {
+            let scale = window.scale_factor();
+            let whole = |v: Pixels| px((f32::from(v) * scale).round() / scale);
+            bounds.origin = point(whole(bounds.origin.x), whole(bounds.origin.y));
+            bounds.size = size(px(pixels as f32 / scale), px(pixels as f32 / scale));
+        }
         // It squashes around the point it stands on.
         let full = bounds.size;
         let foot = 0.5 + 0.5 / emoji.recipe.zoom;
