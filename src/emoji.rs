@@ -69,9 +69,8 @@ impl Emoji {
         CHARS.get(&bare(text)).copied()
     }
 
-    /// The emoji in a text and where they stand. Those that are
-    /// not quite what their character means stay out, and so do signs that ask
-    /// for the plain form (U+FE0E).
+    /// The emoji in a text and where they stand. Signs that ask
+    /// for the plain form (U+FE0E) stay out.
     pub fn find(text: &str) -> Vec<(Range<usize>, &'static Emoji)> {
         // Most texts have none.
         if !text.chars().any(|c| c >= '\u{2300}') {
@@ -79,15 +78,11 @@ impl Emoji {
         }
         let pieces = text.grapheme_indices(true).filter(|(_, piece)| piece.len() > 2);
         let found = pieces.filter_map(|(at, piece)| {
-            let emoji = Self::by_char(piece)?;
-            (!OWN.contains(&emoji.id)).then_some((at..at + piece.len(), emoji))
+            Some((at..at + piece.len(), Self::by_char(piece)?))
         });
         found.collect()
     }
 }
-
-/// They have a character only because every emoji needs one.
-const OWN: [&str; 2] = ["chad", "rizz"];
 
 /// Which shared shader an emoji builds on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -196,8 +191,7 @@ mod tests {
             assert!(!e.large.is_empty() && !e.small.is_empty(), "{} has no picture, run `bake`", e.id);
             assert_eq!(Emoji::by_id(e.id).unwrap().id, e.id);
             assert_eq!(Emoji::by_char(&e.recipe.char).unwrap().id, e.id, "two emoji share a char");
-            let found = Emoji::find(&e.recipe.char).len();
-            assert_eq!(found, usize::from(!OWN.contains(&e.id)), "{} is not found in a text", e.id);
+            assert_eq!(Emoji::find(&e.recipe.char).len(), 1, "{} is not found in a text", e.id);
         }
     }
 }
