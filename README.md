@@ -155,3 +155,8 @@ write one, and [LAWS.md](LAWS.md) explains the light and materials.
 | `cargo run --release --example preview --features tools -- rocket` | draws a sheet of one emoji into `preview/` |
 | `cargo run --release --example bake --features tools -- rocket` | redraws its still pictures and, on Windows, compiles its shader. Run it after changing a shader; without an id it does all of them |
 | `cargo run --release --example weigh --features gpui -- live` | opens a window for measuring memory |
+
+## Licence
+
+The code and the emoji are under the [MIT](LICENSE-MIT) or the [Apache 2.0](LICENSE-APACHE)
+licence, as you choose.
